@@ -1,0 +1,1389 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #11101a;
+    color: #f2edf7;
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* MAIN PAGE */
+
+.page {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 20%, #29213d 0%, transparent 55%),
+        #11101a;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #b99bd9;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.garage-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #b9b0c6;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #a6c69c;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #a6c69c;
+}
+
+.sign-in {
+    background: transparent;
+    border: 1px solid #554b65;
+    color: #eee8f4;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1250px;
+    margin: auto;
+    padding: 75px 35px 55px;
+}
+
+.eyebrow {
+    color: #b99bd9;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+.hero-description {
+    color: #a9a1b5;
+    font-size: 14px;
+}
+
+/* GARAGE SECTION */
+
+.garage-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 35px;
+}
+
+.garage-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.garage-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+.item-count {
+    color: #aaa0b6;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* GARAGE INTERIOR */
+
+.garage {
+    position: relative;
+    height: 760px;
+    overflow: hidden;
+    border: 1px solid #51405f;
+    border-radius: 8px;
+    background: #241d30;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+    isolation: isolate;
+}
+
+.garage-wall {
+    position: absolute;
+    inset: 0;
+    padding: 35px 7% 0;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(145,103,174,0.26), transparent 65%),
+        linear-gradient(180deg, #30263c 0%, #211b2c 75%, #181520 100%);
+}
+
+.garage-light {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at top, rgba(194,147,224,0.18), transparent 70%);
+}
+
+/* ITEMS GRID */
+
+.garage-items {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+    row-gap: 40px;
+    align-items: start;
+    height: auto;
+    padding: 0 2% 90px;
+}
+
+.item-card {
+    background: transparent;
+    border: none;
+    color: #f4edf8;
+    text-align: left;
+    min-width: 0;
+    transition: transform 250ms ease;
+    animation: item-appear 900ms both;
+}
+
+.item-card:nth-child(2) {
+    animation-delay: 150ms;
+}
+
+.item-card:nth-child(3) {
+    animation-delay: 300ms;
+}
+
+.item-card:nth-child(4) {
+    animation-delay: 450ms;
+}
+
+.item-card:nth-child(5) {
+    animation-delay: 600ms;
+}
+
+.item-card:nth-child(6) {
+    animation-delay: 750ms;
+}
+
+.item-card:hover {
+    transform: translateY(-12px);
+}
+
+.item-image-wrapper {
+    position: relative;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.015));
+    border: 1px solid rgba(214,187,233,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.item-image-wrapper img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    transition: transform 300ms ease;
+}
+
+.item-card:hover .item-image-wrapper img {
+    transform: scale(1.08);
+}
+
+.item-view {
+    position: absolute;
+    z-index: 3;
+    bottom: 12px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: rgba(17, 16, 26, 0.85);
+    padding: 8px 10px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.item-card:hover .item-view {
+    opacity: 1;
+}
+
+.item-info {
+    padding: 15px 3px;
+}
+
+.item-info > span {
+    color: #b99bd9;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.item-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    margin: 7px 0;
+}
+
+.item-info p {
+    color: #aaa0b6;
+    font-size: 11px;
+}
+
+/* GARAGE FLOOR AND DOOR */
+
+.garage-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 90px, rgba(255,255,255,0.025) 91px 92px),
+        linear-gradient(180deg, #211b2a, #17141e);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.garage-door {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #51435e, #30283b);
+    transform-origin: top;
+    animation: garage-open 1.8s cubic-bezier(.76,0,.24,1) 0.5s forwards;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+.garage-door > span {
+    position: absolute;
+    bottom: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c7b4d4;
+}
+
+.door-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent 0 45px,
+        rgba(10,8,16,0.35) 46px 49px
+    );
+    border-bottom: 4px solid #89739b;
+}
+
+.garage-hint {
+    margin-top: 20px;
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* ITEM DETAILS MODAL */
+
+.modal-overlay {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8,7,13,0.78);
+    backdrop-filter: blur(8px);
+    animation: fade-in 200ms ease;
+}
+
+.details-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(760px, 100%);
+    min-height: 390px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e9dfcf;
+    color: #28212b;
+    box-shadow: 0 25px 90px rgba(0,0,0,0.5);
+    animation: panel-appear 250ms ease;
+}
+
+.close-button {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(40,33,43,0.09);
+    color: #28212b;
+    font-size: 22px;
+}
+
+.details-image {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    padding: 30px;
+    background: #d8cbbb;
+    object-fit: contain;
+}
+
+.details-content {
+    padding: 55px 35px 35px;
+}
+
+.details-content .eyebrow {
+    color: #796087;
+}
+
+.details-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    margin: 14px 0;
+}
+
+.details-description {
+    color: #716779;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.price-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 28px 0;
+}
+
+.price-section span {
+    color: #81768a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.price-section h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+}
+
+.join-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 18px;
+    border: none;
+    border-radius: 5px;
+    background: #33263e;
+    color: #f6edf8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: background 200ms ease;
+}
+
+.join-button:hover {
+    background: #59416a;
+}
+
+/* WAITING STATE */
+
+.waiting-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid rgba(51,38,62,0.18);
+    border-radius: 6px;
+    color: #33263e;
+}
+
+.waiting-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8aab7d;
+    animation: pulse 1.5s infinite;
+}
+
+.waiting-message strong {
+    font-size: 12px;
+}
+
+.waiting-message p {
+    margin-top: 5px;
+    color: #716779;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    max-width: 1250px;
+    margin: 65px auto 0;
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* ANIMATIONS */
+
+@keyframes garage-open {
+    to {
+        transform: translateY(-105%);
+    }
+}
+
+@keyframes item-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes panel-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: 0.35; }
+}
+
+/* GARAGE RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+
+    .garage-status {
+        font-size: 8px;
+    }
+
+    .hero {
+        padding: 45px 20px 35px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .garage-section {
+        padding: 0 20px;
+    }
+
+    .garage-header {
+        align-items: start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .garage {
+        height: auto;
+        min-height: 0;
+    }
+
+    .garage-wall {
+        position: relative;
+        padding: 25px 18px 0;
+    }
+
+    .garage-items {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 15px;
+        padding: 25px 0 90px;
+    }
+
+    .item-card {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .item-image-wrapper {
+        height: 115px;
+    }
+
+    .item-info {
+        padding: 8px 0;
+    }
+
+    .item-info h3 {
+        font-size: 14px;
+    }
+
+    .garage-floor {
+        height: 45px;
+    }
+
+    .details-panel {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .details-image {
+        min-height: 190px;
+        max-height: 220px;
+        padding: 25px;
+    }
+
+    .details-content {
+        padding: 30px 25px;
+    }
+
+    .details-content h2 {
+        font-size: 24px;
+    }
+
+    footer {
+        margin-top: 40px;
+        padding: 20px;
+        gap: 15px;
+    }
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 45%, rgba(111, 75, 139, 0.18), transparent 45%),
+        radial-gradient(ellipse at 85% 15%, rgba(91, 64, 116, 0.15), transparent 40%),
+        #11101a;
+}
+
+.login-navbar {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.login-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f2edf7;
+}
+
+.login-logo span {
+    color: #b99bd9;
+}
+
+.login-nav-label {
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.login-container {
+    flex: 1;
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 70px 0;
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    gap: 100px;
+}
+
+.login-intro {
+    max-width: 500px;
+}
+
+.login-eyebrow,
+.login-card-eyebrow {
+    color: #b99bd9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.login-intro h1 {
+    margin: 25px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px, 5vw, 65px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+}
+
+.login-intro h1 span {
+    color: #b99bd9;
+}
+
+.login-intro > p {
+    max-width: 390px;
+    color: #aaa0b6;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.login-decoration {
+    margin-top: 55px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.decoration-line {
+    width: 45px;
+    height: 1px;
+    background: #b99bd9;
+}
+
+.login-card {
+    padding: 42px 38px;
+    border: 1px solid rgba(185,155,217,0.2);
+    border-radius: 9px;
+    background: rgba(36,29,48,0.78);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+    backdrop-filter: blur(15px);
+}
+
+.login-card-header {
+    margin-bottom: 35px;
+}
+
+.login-card-header h2 {
+    margin: 14px 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.login-card-header p {
+    color: #aaa0b6;
+    font-size: 12px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 23px;
+}
+
+.login-field label {
+    color: #b9b0c6;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.login-field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    outline: none;
+    border: 1px solid #51445e;
+    border-radius: 5px;
+    background: rgba(17,16,26,0.7);
+    color: #f2edf7;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    transition: border-color 200ms ease;
+}
+
+.login-field input::placeholder {
+    color: #716779;
+}
+
+.login-field input:focus {
+    border-color: #b99bd9;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #b99bd9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-error {
+    margin: -5px 0 18px;
+    color: #e99b9b;
+    font-size: 11px;
+}
+
+.login-submit {
+    width: 100%;
+    height: 52px;
+    margin-top: 7px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 5px;
+    background: #b99bd9;
+    color: #1b1422;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: background 200ms ease;
+}
+
+.login-submit:hover:not(:disabled) {
+    background: #d1b6ec;
+}
+
+.login-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.login-submit span {
+    font-size: 19px;
+}
+
+.login-card-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #81788d;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.login-footer {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* LOGIN RESPONSIVE */
+
+@media (max-width: 850px) {
+    .login-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        max-width: 500px;
+        padding: 65px 0;
+    }
+
+    .login-intro {
+        text-align: center;
+        margin: auto;
+    }
+
+    .login-intro > p {
+        margin: auto;
+    }
+
+    .login-decoration {
+        justify-content: center;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .login-navbar {
+        height: 70px;
+        padding: 0 22px;
+    }
+
+    .login-nav-label {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .login-container {
+        width: 88%;
+        padding: 50px 0;
+    }
+
+    .login-intro h1 {
+        font-size: 43px;
+    }
+
+    .login-card {
+        padding: 32px 23px;
+    }
+
+    .login-footer {
+        padding: 20px;
+        font-size: 7px;
+        gap: 10px;
+    }
+}
+
+/* REGISTER PROMPT */
+
+.register-prompt {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #91889e;
+}
+
+.register-prompt a {
+    color: #c5a5e5;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+.register-prompt a:hover {
+    color: #e0c8f5;
+}
+
+
+/* REGISTER PAGE */
+
+.auth-page {
+    min-height: 100vh;
+    background: #100b18;
+    color: #f5f0fa;
+    padding: 0 7%;
+}
+
+.auth-nav {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-logo {
+    color: #f5f0fa;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-logo span {
+    color: #b98be8;
+}
+
+.auth-nav-link {
+    color: #c5a5e5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-container {
+    max-width: 1100px;
+    min-height: calc(100vh - 90px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    align-items: center;
+    gap: 90px;
+    padding: 40px 0 90px;
+}
+
+.auth-hero {
+    max-width: 500px;
+}
+
+.auth-eyebrow {
+    color: #b98be8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.auth-hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.auth-hero h1 span {
+    color: #b98be8;
+}
+
+.auth-description {
+    color: #a49aaa;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: #1b1425;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 38px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.auth-card-heading {
+    margin-bottom: 28px;
+}
+
+.auth-card-heading h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-card-heading p {
+    color: #a49aaa;
+    font-size: 13px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+}
+
+.auth-field label {
+    color: #d8cede;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #120d19;
+    color: #f5f0fa;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 200ms ease;
+}
+
+.auth-field input:focus {
+    border-color: #b98be8;
+}
+
+.auth-field input::placeholder {
+    color: #706778;
+}
+
+.register-password-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a49aaa;
+    font-size: 12px;
+    cursor: pointer;
+    margin: 2px 0 20px;
+    position: static;
+    transform: none;
+}
+
+.register-password-toggle input {
+    width: auto;
+    accent-color: #b98be8;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #b98be8;
+    color: #170e20;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.auth-submit:hover {
+    background: #d0a9f5;
+    transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auth-error {
+    color: #ff8585;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.auth-success {
+    color: #8de0ad;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 850px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        max-width: 480px;
+    }
+
+    .auth-hero {
+        text-align: center;
+        margin: auto;
+    }
+
+    .auth-description {
+        margin: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .auth-page {
+        padding: 0 5%;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-hero h1 {
+        font-size: 43px;
+    }
+}
+
+
+/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
+MIT License, Copyright (c) adamgiebl (Adam Giebl) */
+
+/* BIDROOM WAITING ROOM */
+
+.auction-room-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 7%;
+    background:
+        radial-gradient(ellipse at 50% 25%, rgba(91, 64, 116, 0.2), transparent 55%),
+        #11101a;
+    color: #f2edf7;
+}
+
+.auction-room-navbar {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.auction-room-back {
+    border: 1px solid #554b65;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background: transparent;
+    color: #eee8f4;
+    font-size: 11px;
+}
+
+.auction-room-content {
+    width: min(760px, 100%);
+    margin: auto;
+    padding: 75px 0;
+    text-align: center;
+}
+
+.auction-room-eyebrow {
+    color: #b99bd9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.auction-room-content h1 {
+    margin: 18px 0 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -1.8px;
+}
+
+.auction-room-description {
+    color: #aaa0b6;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auction-room-card {
+    margin-top: 42px;
+    padding: 45px 35px;
+    border: 1px solid rgba(185,155,217,0.2);
+    border-radius: 12px;
+    background: rgba(36,29,48,0.72);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+}
+
+.auction-room-status {
+    color: #c8b5dc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.auction-room-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 35px 0;
+}
+
+.bidroom-dots-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+}
+
+.bidroom-dot {
+    height: 20px;
+    width: 20px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background-color: #b3d4fc;
+    animation: bidroom-dot-pulse 1.5s infinite ease-in-out;
+}
+
+.bidroom-dot:last-child {
+    margin-right: 0;
+}
+
+.bidroom-dot:nth-child(1) {
+    animation-delay: -0.3s;
+}
+
+.bidroom-dot:nth-child(2) {
+    animation-delay: -0.1s;
+}
+
+.bidroom-dot:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+@keyframes bidroom-dot-pulse {
+    0% {
+        transform: scale(0.8);
+        background-color: #b3d4fc;
+        box-shadow: 0 0 0 0 rgba(178, 212, 252, 0.7);
+    }
+
+    50% {
+        transform: scale(1.2);
+        background-color: #6793fb;
+        box-shadow: 0 0 0 10px rgba(178, 212, 252, 0);
+    }
+
+    100% {
+        transform: scale(0.8);
+        background-color: #b3d4fc;
+        box-shadow: 0 0 0 0 rgba(178, 212, 252, 0.7);
+    }
+}
+
+.auction-room-player-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+.auction-room-player {
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 7px;
+    background: rgba(17,16,26,0.45);
+}
+
+.auction-room-player span {
+    display: block;
+    margin-bottom: 7px;
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.auction-room-player strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.auction-room-player-connected {
+    color: #a6c69c;
+}
+
+.auction-room-price {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.auction-room-price span {
+    color: #81788d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.auction-room-price h2 {
+    margin-top: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+}
+
+.auction-room-error {
+    margin-top: 20px;
+    color: #e99b9b;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .auction-room-page {
+        padding: 0 20px;
+    }
+
+    .auction-room-navbar {
+        height: 70px;
+    }
+
+    .auction-room-card {
+        padding: 35px 20px;
+    }
+
+    .auction-room-player-slots {
+        grid-template-columns: 1fr;
+    }
+}

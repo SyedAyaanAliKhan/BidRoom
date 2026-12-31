@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine
@@ -7,11 +8,11 @@ from contextlib import asynccontextmanager
 import asyncio
 from .auction_manager import monitor_auctions
 
-models.Base.metadata.create_all(bind = engine)
+models.Base.metadata.create_all(bind=engine)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
     print("BidRoom starting...")
     task = asyncio.create_task(monitor_auctions())
 
@@ -26,16 +27,20 @@ async def lifespan(app: FastAPI):
 
     print("BidRoom shutting down...")
 
-app = FastAPI(lifespan = lifespan)
 
-origins = ["http://localhost:3000"]
+app = FastAPI(lifespan=lifespan)
+
+origins = [
+    "http://localhost:3000",
+    "https://bid-room.vercel.app",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins = origins,
-    allow_credentials = True,
-    allow_methods = ["*"],
-    allow_headers = ["*"]
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(login.router)
@@ -47,4 +52,4 @@ app.include_router(websockets.router)
 
 @app.get("/")
 def health_check():
-    return ("Health Check Succesfull")
+    return "Health Check Succesfull"

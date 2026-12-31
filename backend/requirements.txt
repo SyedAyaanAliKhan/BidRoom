@@ -7,5 +7,5 @@ pydantic-settings
 python-dotenv
 python-multipart
 passlib[bcrypt]
-PyJWT
+python-jose[cryptography]
 email-validator

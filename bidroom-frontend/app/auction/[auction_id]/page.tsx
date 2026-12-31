@@ -45,8 +45,9 @@ function AuctionRoomContent() {
         }
 
         const socket = new WebSocket(
-            `ws://127.0.0.1:8000/websocket/${auction_id}`
-        );
+        `${process.env.NEXT_PUBLIC_WS_URL}/websocket/${auction_id}`
+        
+    );
 
         socketRef.current = socket;
 
